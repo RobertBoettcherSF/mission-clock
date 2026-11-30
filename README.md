@@ -2,6 +2,21 @@
 
 High-resolution time tracking with overflow safety for mission-critical applications.
 
+## Contents
+
+- [Overview](#overview)
+- [Features](#features)
+- [Types](#types)
+- [Constants](#constants)
+- [Functions](#functions)
+- [Usage Example](#usage-example)
+- [Building](#building)
+- [Directory Structure](#directory-structure)
+- [Implementation Details](#implementation-details)
+- [License](#license)
+- [Contributing](#contributing)
+- [Acknowledgments](#acknowledgments)
+
 ## Overview
 
 Mission Clock is an Ada library that provides a safe, high-resolution time representation for mission-critical systems. It uses modular arithmetic to prevent overflow and provides comprehensive conversion functions between Ada's time types.
