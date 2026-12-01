@@ -1,6 +1,7 @@
 --  mission_clock.ads
 --
---  High-resolution time tracking with overflow safety for mission-critical applications
+--  High-resolution time tracking with overflow safety for
+--  mission-critical applications
 --
 --  Copyright (c) 2026 Sternenfisch
 --  License: MIT (see LICENSE file)

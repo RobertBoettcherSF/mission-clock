@@ -1,15 +1,15 @@
 --  mission_clock.adb
 --
---  High-resolution time tracking with overflow safety for mission-critical applications
+--  High-resolution time tracking with overflow safety for
+--  mission-critical applications
 --
 --  Copyright (c) 2026 Sternenfisch
 --  License: MIT (see LICENSE file)
 
-with Ada.Real_Time; use Ada.Real_Time;
-
 package body mission_clock is
 
-   --  Epoch for mission clock - using Time_First as the earliest representable time
+   --  Epoch for mission clock - using Time_First as the earliest
+   --  representable time
    Mission_Epoch : constant Time := Time_First;
 
    --  Nanoseconds per second
@@ -19,7 +19,8 @@ package body mission_clock is
    function To_Mission_Time (T : Time) return Mission_Time is
       Time_Diff : constant Time_Span := T - Mission_Epoch;
       Nanos : constant Duration := To_Duration (Time_Diff);
-      Total_Nanos : constant Long_Integer := Long_Integer (Nanos * Duration (Nanoseconds_Per_Second));
+      Total_Nanos : constant Long_Integer :=
+         Long_Integer (Nanos * Duration (Nanoseconds_Per_Second));
    begin
       return Mission_Time (Total_Nanos);
    end To_Mission_Time;
@@ -27,7 +28,8 @@ package body mission_clock is
    --  Convert Mission_Time to Time
    function To_Time (MT : Mission_Time) return Time is
       Total_Nanos : constant Long_Integer := Long_Integer (MT);
-      Nanos_Duration : constant Duration := Duration (Total_Nanos) / Duration (Nanoseconds_Per_Second);
+      Nanos_Duration : constant Duration :=
+         Duration (Total_Nanos) / Duration (Nanoseconds_Per_Second);
    begin
       return Mission_Epoch + To_Time_Span (Nanos_Duration);
    end To_Time;
@@ -41,7 +43,8 @@ package body mission_clock is
    --  Convert Time_Span to Mission_Time
    function To_Mission_Time (D : Time_Span) return Mission_Time is
       Nanos : constant Duration := To_Duration (D);
-      Total_Nanos : constant Long_Integer := Long_Integer (Nanos * Duration (Nanoseconds_Per_Second));
+      Total_Nanos : constant Long_Integer :=
+         Long_Integer (Nanos * Duration (Nanoseconds_Per_Second));
    begin
       return Mission_Time (Total_Nanos);
    end To_Mission_Time;
@@ -49,7 +52,8 @@ package body mission_clock is
    --  Convert Mission_Time to Time_Span
    function To_Time_Span (MT : Mission_Time) return Time_Span is
       Total_Nanos : constant Long_Integer := Long_Integer (MT);
-      Nanos_Duration : constant Duration := Duration (Total_Nanos) / Duration (Nanoseconds_Per_Second);
+      Nanos_Duration : constant Duration :=
+         Duration (Total_Nanos) / Duration (Nanoseconds_Per_Second);
    begin
       return To_Time_Span (Nanos_Duration);
    end To_Time_Span;
@@ -88,10 +92,10 @@ package body mission_clock is
    function Will_Overflow (Left, Right : Mission_Time) return Boolean is
       Left_Int : constant Long_Integer := Long_Integer (Left);
       Right_Int : constant Long_Integer := Long_Integer (Right);
-      Sum_Int : constant Long_Integer := Left_Int + Right_Int;
    begin
-      --  Check if sum exceeds the maximum value for Mission_Time
-      return Sum_Int > Long_Integer (Mission_Time'Last);
+      --  The sum exceeds Mission_Time'Last exactly when Right is larger than
+      --  the headroom left above Left; comparing this way cannot overflow
+      return Right_Int > Long_Integer (Mission_Time'Last) - Left_Int;
    end Will_Overflow;
 
    --  Safe addition with overflow detection
@@ -113,16 +117,17 @@ package body mission_clock is
    function Image (MT : Mission_Time) return String is
       Total_Nanos : constant Long_Integer := Long_Integer (MT);
       Seconds : constant Long_Integer := Total_Nanos / Nanoseconds_Per_Second;
-      Remainder_Nanos : constant Long_Integer := Total_Nanos mod Nanoseconds_Per_Second;
+      Remainder_Nanos : constant Long_Integer :=
+         Total_Nanos mod Nanoseconds_Per_Second;
 
       Hours : constant Long_Integer := Seconds / 3600;
       Minutes : constant Long_Integer := (Seconds mod 3600) / 60;
       Secs : constant Long_Integer := Seconds mod 60;
    begin
-      return "Mission_Time(" & 
-             Hours'Image & ":" & 
-             Minutes'Image & ":" & 
-             Secs'Image & "." & 
+      return "Mission_Time(" &
+             Hours'Image & ":" &
+             Minutes'Image & ":" &
+             Secs'Image & "." &
              Remainder_Nanos'Image & ")";
    end Image;
 

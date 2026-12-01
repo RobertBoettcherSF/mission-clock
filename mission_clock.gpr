@@ -41,11 +41,6 @@ project mission_clock is
          "-gnat2022");   --  Ada 2022 standard
    end Compiler;
 
-   --  Linker options
-   package Linker is
-      for Default_Switches ("Ada") use ("-static");
-   end Linker;
-
    --  Builder options
    package Builder is
       for Default_Switches ("Ada") use ("-j0");
